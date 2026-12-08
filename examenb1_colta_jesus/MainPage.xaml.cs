@@ -6,12 +6,9 @@ namespace examenb1_colta_jesus
     {
         int count = 0;
 
-        private FloricolaBDD bdd;
-
         public MainPage()
         {
             InitializeComponent();
-            bdd = new FloricolaBDD();
         }
 
         private void OnCounterClicked(object? sender, EventArgs e)
