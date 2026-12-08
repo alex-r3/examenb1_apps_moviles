@@ -1,12 +1,17 @@
-﻿namespace examenb1_colta_jesus
+﻿using examenb1_colta_jesus.Data;
+
+namespace examenb1_colta_jesus
 {
     public partial class MainPage : ContentPage
     {
         int count = 0;
 
+        private FloricolaBDD bdd;
+
         public MainPage()
         {
             InitializeComponent();
+            bdd = new FloricolaBDD();
         }
 
         private void OnCounterClicked(object? sender, EventArgs e)
