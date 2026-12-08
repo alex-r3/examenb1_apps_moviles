@@ -1,4 +1,5 @@
 ﻿using examenb1_colta_jesus.Data;
+using examenb1_colta_jesus.Views;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace examenb1_colta_jesus
@@ -16,7 +17,7 @@ namespace examenb1_colta_jesus
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(new NavigationPage(new ListaCajasPage()));
         }
     }
 }

@@ -5,7 +5,7 @@ namespace examenb1_colta_jesus.Data
 {
     public class FloricolaBDD
     {
-        public SqliteConnection SqliteConnection { get; private set; }
+        public SqliteConnection Connection { get; private set; }
 
         public FloricolaBDD(string nombreBdd = "floricola.db")
         {
@@ -16,11 +16,11 @@ namespace examenb1_colta_jesus.Data
                                 );
 
             string cadenaConexion = $"Data Source={rutaBdd}";
-            SqliteConnection = new SqliteConnection(cadenaConexion);
-            SqliteConnection.Open();
+            Connection = new SqliteConnection(cadenaConexion);
+            Connection.Open();
 
             // Activar llaves foráneas en SQLite
-            SqliteConnection.Execute("PRAGMA foreign_keys = ON;");
+            Connection.Execute("PRAGMA foreign_keys = ON;");
 
             CrearTablas();
             InsertarVariedadesIniciales();
@@ -60,14 +60,14 @@ namespace examenb1_colta_jesus.Data
                                       FOREIGN KEY (VariedadId) REFERENCES Variedades(Id)
                                   );";
 
-            SqliteConnection.Execute(sqlVariedades);
-            SqliteConnection.Execute(sqlCajas);
-            SqliteConnection.Execute(sqlBonches);
+            Connection.Execute(sqlVariedades);
+            Connection.Execute(sqlCajas);
+            Connection.Execute(sqlBonches);
         }
 
         private void InsertarVariedadesIniciales()
         {
-            int cantidad = SqliteConnection.ExecuteScalar<int>("SELECT COUNT(*) FROM Variedades;");
+            int cantidad = Connection.ExecuteScalar<int>("SELECT COUNT(*) FROM Variedades;");
             if (cantidad == 0)
             {
                 string sql = @"INSERT INTO Variedades (Nombre, Color, LongitudMinCm, LongitudMaxCm) VALUES
@@ -76,7 +76,7 @@ namespace examenb1_colta_jesus.Data
                                ('Explorer', 'Rojo Intenso', 60, 100),
                                ('Mondial', 'Blanco', 50, 80),
                                ('Pink Floyd', 'Fucsia', 50, 90);";
-                SqliteConnection.Execute(sql);
+                Connection.Execute(sql);
             }
         }
 

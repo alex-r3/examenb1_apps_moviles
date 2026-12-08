@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="examenb1_colta_jesus.Views.ListaCajasPage"
+             Title="ListaCajasPage">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Reporte Rechazos" Clicked="OnReporteRechazosClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, *" Padding="15" RowSpacing="15">
+
+        <!-- Formulario para crear nueva caja -->
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10" BorderColor="LightGray">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Nueva Caja de Exportación" FontAttributes="Bold" FontSize="16" />
+                <Entry x:Name="txtCliente" Placeholder="Nombre del Cliente (ej. Rosaprima USA)" />
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                    <Entry x:Name="txtCodigo" Grid.Column="0" Placeholder="Código Etiqueta (ej. C-001)" />
+                    <Picker x:Name="pckTipoCaja" Grid.Column="1" Title="Tipo Caja">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>QB</x:String>
+                                <x:String>HB</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </Grid>
+                <Button Text="+ Crear Caja" Clicked="OnCrearCajaClicked"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Contenedor tradicional donde dibujaremos las cajas desde C# -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout x:Name="contenedorCajas" Spacing="10" />
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
