@@ -11,12 +11,12 @@
     <Grid RowDefinitions="Auto, *" Padding="15" RowSpacing="15">
 
         <!-- Formulario para crear nueva caja -->
-        <Frame Grid.Row="0" Padding="12" CornerRadius="10" BorderColor="LightGray">
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10" BorderColor="LightGray" BackgroundColor="Black">
             <VerticalStackLayout Spacing="8">
                 <Label Text="Nueva Caja de Exportación" FontAttributes="Bold" FontSize="16" />
-                <Entry x:Name="txtCliente" Placeholder="Nombre del Cliente (ej. Rosaprima USA)" />
+                <Entry x:Name="txtCliente" Placeholder="Nombre del Cliente (ej. Rosaprima USA)"/>
                 <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
-                    <Entry x:Name="txtCodigo" Grid.Column="0" Placeholder="Código Etiqueta (ej. C-001)" />
+                    <Entry x:Name="txtCodigo" Grid.Column="0" Placeholder="Código Etiqueta (ej. C-001)"/>
                     <Picker x:Name="pckTipoCaja" Grid.Column="1" Title="Tipo Caja">
                         <Picker.ItemsSource>
                             <x:Array Type="{x:Type x:String}">
@@ -33,7 +33,7 @@
         <ListView x:Name="lvCajas" Grid.Row="1" ItemTapped="OnCajaTapped">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <TextCell Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
+                    <TextCell TextColor="FloralWhite" Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

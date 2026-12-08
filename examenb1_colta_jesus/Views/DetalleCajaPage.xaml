@@ -5,7 +5,7 @@
              Title="DetalleCajaPage">
     <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="15" RowSpacing="10">
 
-        <Frame Grid.Row="0" Padding="12" CornerRadius="10">
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10" BackgroundColor="Black">
             <VerticalStackLayout Spacing="4">
                 <Label x:Name="lblTituloCaja" FontAttributes="Bold" FontSize="17" />
                 <Label x:Name="lblClienteEstado" FontSize="14" />
@@ -24,7 +24,7 @@
         <ListView x:Name="lvBonches" Grid.Row="2" ItemTapped="OnBoncheTapped">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <TextCell Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
+                    <TextCell TextColor="LightGreen" Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

@@ -5,14 +5,14 @@
              Title="ReporteRechazosPage">
 
     <Grid RowDefinitions="Auto, *" Padding="15" RowSpacing="10">
-        <Frame Grid.Row="0" Padding="12" CornerRadius="8">
+        <Frame Grid.Row="0" Padding="12" CornerRadius="8" BackgroundColor="Black">
             <Label x:Name="lblTotalRechazos" Text="Total bonches rechazados: 0" FontAttributes="Bold" FontSize="16" />
         </Frame>
 
         <ListView x:Name="lvRechazos" Grid.Row="1">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <TextCell Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
+                    <TextCell TextColor="Orange" Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
