@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="examenb1_colta_jesus.Views.ReporteRechazosPage"
+             Title="ReporteRechazosPage">
+
+    <Grid RowDefinitions="Auto, *" Padding="15" RowSpacing="10">
+        <Frame Grid.Row="0" Padding="12" CornerRadius="8">
+            <Label x:Name="lblTotalRechazos" Text="Total bonches rechazados: 0" FontAttributes="Bold" FontSize="16" />
+        </Frame>
+
+        <ListView x:Name="lvRechazos" Grid.Row="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>

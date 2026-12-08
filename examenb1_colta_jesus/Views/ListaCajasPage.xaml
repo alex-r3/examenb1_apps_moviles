@@ -30,10 +30,13 @@
             </VerticalStackLayout>
         </Frame>
 
-        <!-- Contenedor tradicional donde dibujaremos las cajas desde C# -->
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout x:Name="contenedorCajas" Spacing="10" />
-        </ScrollView>
+        <ListView x:Name="lvCajas" Grid.Row="1" ItemTapped="OnCajaTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding TituloLista}" Detail="{Binding DetalleLista}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
 
     </Grid>
 </ContentPage>

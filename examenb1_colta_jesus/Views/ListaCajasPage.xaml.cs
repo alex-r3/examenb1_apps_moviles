@@ -6,81 +6,19 @@ namespace examenb1_colta_jesus.Views;
 public partial class ListaCajasPage : ContentPage
 {
 
-	private Cajas _cajasRepo;
+    private Cajas _cajasRepo;
 
-	public ListaCajasPage()
-	{
-		InitializeComponent();
-		_cajasRepo = new Cajas(App.Db.Connection);
-		pckTipoCaja.SelectedIndex = 0;
+    public ListaCajasPage()
+    {
+        InitializeComponent();
+        _cajasRepo = new Cajas(App.Db.Connection);
+        pckTipoCaja.SelectedIndex = 0;
     }
 
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        CargarCajas();
-    }
-
-    private void CargarCajas()
-    {
-        contenedorCajas.Children.Clear();
-        List<Caja> lista = _cajasRepo.Leer();
-
-        if (lista.Count == 0)
-        {
-            contenedorCajas.Children.Add(new Label
-            {
-                Text = "No hay cajas registradas.",
-                HorizontalOptions = LayoutOptions.Center,
-                TextColor = Colors.Gray,
-                Margin = new Thickness(0, 20)
-            });
-            return;
-        }
-
-        foreach (Caja caja in lista)
-        {
-            var frame = new Frame
-            {
-                Padding = 12,
-                CornerRadius = 8,
-                BorderColor = Colors.LightGray
-            };
-
-            var grid = new Grid
-            {
-                ColumnDefinitions =
-                    {
-                        new ColumnDefinition { Width = GridLength.Star },
-                        new ColumnDefinition { Width = GridLength.Auto }
-                    }
-            };
-
-            var infoStack = new VerticalStackLayout { Spacing = 3 };
-            infoStack.Children.Add(new Label { Text = caja.CodigoEtiqueta, FontAttributes = FontAttributes.Bold, FontSize = 16 });
-            infoStack.Children.Add(new Label { Text = $"Cliente: {caja.Cliente}", FontSize = 14 });
-            infoStack.Children.Add(new Label { Text = $"Tipo: {caja.TipoCaja} | Estado: {caja.Estado}", FontSize = 12, TextColor = caja.Estado == "Cerrada" ? Colors.Red : Colors.Green });
-
-            var btnAbrir = new Button
-            {
-                Text = "Abrir",
-                VerticalOptions = LayoutOptions.Center
-            };
-            btnAbrir.Clicked += async (s, e) =>
-            {
-                await Navigation.PushAsync(new DetalleCajaPage(caja.Id));
-            };
-
-            grid.Add(infoStack, 0, 0);
-            grid.Add(btnAbrir, 1, 0);
-            frame.Content = grid;
-
-            contenedorCajas.Children.Add(frame);
-        }
-
-
-
-
+        lvCajas.ItemsSource = _cajasRepo.Leer();
     }
 
     private async void OnCrearCajaClicked(object sender, EventArgs e)
@@ -98,7 +36,7 @@ public partial class ListaCajasPage : ContentPage
 
             txtCliente.Text = string.Empty;
             txtCodigo.Text = string.Empty;
-            CargarCajas();
+            lvCajas.ItemsSource = _cajasRepo.Leer();
         }
         catch (Exception ex)
         {
@@ -106,9 +44,18 @@ public partial class ListaCajasPage : ContentPage
         }
     }
 
+    private async void OnCajaTapped(object sender, ItemTappedEventArgs e)
+    {
+        if (e.Item is Caja cajaSeleccionada)
+        {
+            lvCajas.SelectedItem = null;
+            await Navigation.PushAsync(new DetalleCajaPage(cajaSeleccionada.Id));
+        }
+    }
+
     private async void OnReporteRechazosClicked(object sender, EventArgs e)
     {
-        // await Navigation.PushAsync(new ReporteRechazosPage());
+        await Navigation.PushAsync(new ReporteRechazosPage());
     }
 
 }

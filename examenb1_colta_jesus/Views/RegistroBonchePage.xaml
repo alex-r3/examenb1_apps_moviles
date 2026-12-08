@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="examenb1_colta_jesus.Views.RegistroBonchePage"
+             Title="RegistroBonchePage">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Variedad de Rosa:" FontAttributes="Bold" />
+            <Picker x:Name="pckVariedad" Title="Seleccione una variedad" />
+
+            <Label Text="Bloque de Cultivo:" FontAttributes="Bold" />
+            <Entry x:Name="txtBloque" Placeholder="Ej. Bloque 4A" />
+
+            <Label Text="Cosechador:" FontAttributes="Bold" />
+            <Entry x:Name="txtCosechador" Placeholder="Nombre del trabajador" />
+
+            <Label Text="Longitud del Tallo (cm):" FontAttributes="Bold" />
+            <Entry x:Name="txtLongitud" Keyboard="Numeric" Placeholder="Ej. 70" TextChanged="OnLongitudChanged" />
+            <Label x:Name="lblTallosCalculados" Text="Tallos por bonche: 25" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <CheckBox x:Name="chkRechazado" CheckedChanged="OnRechazadoChanged" />
+                <Label Text="¿Bonche Rechazado en Control de Calidad?" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout x:Name="panelRechazo" IsVisible="False" Spacing="5">
+                <Label Text="Causa del Rechazo:" FontAttributes="Bold" />
+                <Entry x:Name="txtCausaRechazo" Placeholder="Ej. Botrytis, tallo torcido, cabeza pequeña" />
+            </VerticalStackLayout>
+
+            <Button Text="Guardar Bonche" Clicked="OnGuardarClicked" Margin="0,15,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

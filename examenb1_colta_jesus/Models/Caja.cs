@@ -13,5 +13,10 @@ namespace examenb1_colta_jesus.Models
         public string Estado { get; set; }         // "Armando" o "Cerrada"
         public DateTime? FechaCierre { get; set; }
         public string MotivoReapertura { get; set; } // Para cumplir la Regla #5
+
+
+        public string TituloLista => $"{CodigoEtiqueta} - {Cliente}";
+        public string DetalleLista => $"Tipo: {TipoCaja} | Estado: {Estado}";
+
     }
 }

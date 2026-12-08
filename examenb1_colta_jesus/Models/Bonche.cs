@@ -16,7 +16,14 @@ namespace examenb1_colta_jesus.Models
         public bool Rechazado { get; set; }
         public string CausaRechazo { get; set; }
 
+        
         // Propiedad auxiliar para mostrar el nombre de la variedad al hacer JOIN en las consultas
         public string NombreVariedad { get; set; }
+        public string TituloLista => Rechazado
+            ? $"{NombreVariedad} [RECHAZADO: {CausaRechazo}]"
+            : $"{NombreVariedad} ({LongitudCm} cm - {Tallos} tallos)";
+
+        public string DetalleLista => $"Caja #{CajaId} | Bloque: {Bloque} | Cosechador: {Cosechador}";
+
     }
 }
